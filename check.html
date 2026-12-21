@@ -17,7 +17,7 @@ function analyse(buf){const sr=buf.sampleRate,L=buf.getChannelData(0),R=buf.numb
  const band=(a,b)=>{let s=0;for(let k=Math.round(a*N/sr);k<Math.min(N/2,Math.round(b*N/sr));k++)s+=bins[k];return s};
  return {dur:n/sr,lead:lead*0.05,loud:loud,dyn:loud-pc(0.05),roll:roll,hi:dB(band(8000,16000)/tot),hum:dB(band(40,70)/tot),clip:clip/n*1e4,corr:sLR/Math.sqrt(sLL*sRR+1e-12),peak:20*Math.log10(peak+1e-9)}}
 (async()=>{
- const html=await (await fetch("index.html?"+Date.now())).text();const S=JSON.parse(html.match(/const S=(\{.*?\}), HINT=/s)[1]);
+ let S={};const U=q.getAll("u");if(U.length){U.forEach((u,i)=>S[i+1]=[u])}else{const html=await (await fetch("index.html?"+Date.now())).text();S=JSON.parse(html.match(/const S=(\{.*?\}), HINT=/s)[1])}
  const ac=new (window.OfflineAudioContext)(2,44100,44100);const rows=["Nr;Sek;StilleAnfang_s;Pegel_dB;Spitze_dB;Dynamik_dB;Hoehen99.9_Hz;Anteil8-16k_dB;Brumm_dB;Clip_pro10k;StereoKorr"];let err=[];
  for(let n=FROM;n<=TO;n++){ if(!S[n])continue; document.getElementById("st").textContent="prüfe "+n+" …";
   try{ let ab; try{const r=await fetch(S[n][0],{headers:{Range:"bytes=0-"+BYTES}});if(!r.ok)throw 0;ab=await r.arrayBuffer()}catch(e){const r=await fetch(S[n][0]);ab=(await r.arrayBuffer()).slice(0,BYTES)}
