@@ -10,7 +10,7 @@
 body{background:var(--paper);color:var(--ink);font-family:Caveat,"Segoe Print",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 24px 40px;position:relative;overflow-x:hidden}
 .deco{position:absolute;width:260px;height:260px;z-index:-1;overflow:visible;pointer-events:none}
 .d1{top:-90px;left:-110px}.d2{bottom:-100px;right:-120px}
-h1{font-size:32px;margin:0;font-weight:700}
+h1{font-size:32px;margin:0;font-weight:700}h1 a{color:inherit;text-decoration:none}
 #art{width:128px;height:128px;overflow:visible;display:block;margin:2px auto -6px}
 #art path.l,.deco path.l{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .nr{font-size:70px;font-weight:700;line-height:1;margin:0 0 10px}
@@ -33,10 +33,21 @@ form button{font:inherit;font-size:28px;background:none;border:3px solid var(--i
 .start{font-size:30px;margin:6px 0 0}.pair{display:flex;justify-content:center;gap:10px}.pair svg{width:120px;height:120px;overflow:visible}
 .pair path.l{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .foot{margin-top:40px;font:13px system-ui}.foot a{color:var(--soft)}
+
+body.home{justify-content:center;min-height:100vh;padding:24px}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.sky svg{position:absolute;overflow:visible}
+.home h1{font-size:clamp(58px,17vw,96px);line-height:.95;margin-bottom:6px}
+.home .sub{font-size:clamp(24px,6.5vw,34px);color:var(--soft);margin:0 0 9vh}
+.home .start{font-size:clamp(34px,9.5vw,50px);line-height:1.05;margin:0 0 3vh}
+.home form{margin:0;display:flex;flex-direction:column;align-items:center;gap:3.5vh}
+.home input{font-size:clamp(84px,26vw,130px);width:min(72vw,330px);font-weight:700;border-bottom-width:5px;line-height:1;padding:0;-moz-appearance:textfield}
+.home input::-webkit-outer-spin-button,.home input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.home form button{font-size:clamp(40px,11vw,56px);font-weight:700;margin:0;padding:4px 56px 8px;border-width:4px;border-radius:60px;background:#fffdf8cc}
+.home .foot{margin-top:8vh;font:14px system-ui}
 body.test{display:block;text-align:left}
 </style></head><body>
 <svg class="deco d1" viewBox="0 0 100 100"></svg><svg class="deco d2" viewBox="0 0 100 100"></svg>
-<h1>Klassik Hitster</h1>
+<h1><a href="./">Klassik Hitster</a></h1>
 <div id="card">
   <svg id="art" viewBox="0 0 100 100"></svg>
   <div class="nr" id="nr"></div>
@@ -74,8 +85,12 @@ if(TEST){
  (async()=>{for(const key of keys){let good=false;for(let i=0;i<S[key].length;i++){if(await probe(S[key][i])){good=true;if(i)alt++;break}}
    k++;good?ok++:bad.push(key);show(false);await new Promise(r=>setTimeout(r,250))}show(true)})();
 }else if(!S[n]){
- document.querySelector(".d1").innerHTML=blob(1,WASH[1]);document.querySelector(".d2").innerHTML=blob(4,WASH[0]);
- $("card").innerHTML='<div class="pair"><svg viewBox="0 0 100 100">'+art("piano",0,WASH[1])+'</svg><svg viewBox="0 0 100 100">'+art("composer",2,WASH[4])+'</svg></div><p class="start">Scanne eine Karte<br>oder gib die Nummer ein:</p><form><input name="n" type="number" min="1" max="120" inputmode="numeric" autofocus><button>los</button></form><p class="foot"><a href="quellen.html">Quellen &amp; Lizenzen (Spoiler!)</a></p>';
+ document.body.classList.add("home");
+ const sky=document.createElement("div");sky.className="sky";
+ [[-18,-8,62,1],[58,-10,58,0],[70,22,46,4],[-22,34,50,2],[36,40,70,5],[72,58,56,3],[-16,70,58,4],[30,82,52,1],[78,88,44,2],[8,12,30,3]].forEach((b,i)=>{
+  sky.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 100" style="left:'+b[0]+'vw;top:'+b[1]+'vh;width:'+b[2]+'vw;height:'+b[2]+'vw">'+blob(i,WASH[b[3]])+'</svg>')});
+ document.body.appendChild(sky);
+ $("card").innerHTML='<p class="sub">120 Werke von Bach bis Holst</p><p class="start">Scanne eine Karte<br>oder tippe ihre Nummer ein</p><form><input name="n" type="number" min="1" max="120" inputmode="numeric" placeholder="17" autofocus><button>los</button></form><p class="foot"><a href="quellen.html">Quellen &amp; Lizenzen (Spoiler!)</a></p>';
 }else{
  const wash=WASH[(n*3)%WASH.length], wash2=WASH[(n*3+2)%WASH.length];
  document.body.style.setProperty("--wash",wash2);
