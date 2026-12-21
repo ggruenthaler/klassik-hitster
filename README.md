@@ -9,7 +9,7 @@ Diese Seite ist der Abspieler dazu. Wer eine Karte scannt, sieht nur die Kartenn
 ## So wird gespielt
 
 1. Karten mischen und als Stapel mit der QR-Seite nach oben hinlegen.
-2. Wer an der Reihe ist, scannt die oberste Karte mit der Handykamera und tippt auf Play. Nach 30 Sekunden stoppt die Musik. Sind alle einverstanden, läuft sie mit „Weiterhören“ ohne Limit weiter.
+2. Wer an der Reihe ist, scannt die oberste Karte mit der Handykamera und tippt auf Play. Ein Ring um den Play-Knopf zeigt, wie viel von den 30 Sekunden schon vorbei ist, dann stoppt die Musik. Sind alle einverstanden, läuft sie mit „Weiterhören“ ohne Limit weiter.
 3. Komponist, Werk oder beides raten. Wer nicht weiterkommt, klappt unter dem Stück den „Hinweis“ auf. Über „Andere Karte“ lässt sich direkt die nächste Kartennummer eingeben.
 4. Karte umdrehen, Antwort prüfen, Punkte notieren.
 
@@ -40,6 +40,7 @@ Eine App oder ein Konto ist nicht nötig, und es läuft keine Werbung.
 |---|---|
 | `index.html` | Der Abspieler. Enthält die Zuordnung von Kartennummer zu Aufnahme. |
 | `quellen.html` | Liste aller Aufnahmen mit Link zur Lizenzseite. Achtung: verrät alle Lösungen. |
+| `check.html` | Technische Tonprüfung der Aufnahmen (Stille am Anfang, Pegel, Mono). Verrät keine Lösungen. |
 | `README.md` | Diese Beschreibung |
 
 ## Technik

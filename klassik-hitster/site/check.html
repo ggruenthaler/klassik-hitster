@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Klassik Hitster – Tonprüfung</title>
+<body style="font:13px monospace;white-space:pre-wrap"><div id="st">lädt …</div><div id="out"></div>
+<script>
+// Misst die ersten ~40 Sekunden jeder Aufnahme: Stille am Anfang, Pegel, Rauschabstand, Höhen, Übersteuerung, Mono.
+const q=new URLSearchParams(location.search),FROM=+q.get("from")||1,TO=+q.get("to")||120,BYTES=+q.get("bytes")||1100000;
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=l){let cr=1,ci=0;for(let k=0;k<l/2;k++){const x=i+k,y=x+l/2,tr=re[y]*cr-im[y]*ci,ti=re[y]*ci+im[y]*cr;re[y]=re[x]-tr;im[y]=im[x]-ti;re[x]+=tr;im[x]+=ti;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+const dB=x=>10*Math.log10(x+1e-12);
+function analyse(buf){const sr=buf.sampleRate,L=buf.getChannelData(0),R=buf.numberOfChannels>1?buf.getChannelData(1):L,n=Math.min(L.length,sr*40);
+ const m=new Float32Array(n);let clip=0,sLR=0,sLL=0,sRR=0,peak=0;
+ for(let i=0;i<n;i++){const l=L[i],r=R[i];m[i]=(l+r)/2;const a=Math.max(Math.abs(l),Math.abs(r));if(a>peak)peak=a;if(a>=0.985)clip++;sLR+=l*r;sLL+=l*l;sRR+=r*r}
+ const W=Math.round(sr*0.05),rms=[];for(let i=0;i+W<=n;i+=W){let s=0;for(let k=0;k<W;k++)s+=m[i+k]*m[i+k];rms.push(dB(s/W))}
+ const so=[...rms].sort((a,b)=>a-b),pc=p=>so[Math.min(so.length-1,Math.floor(so.length*p))],loud=pc(0.9);
+ let lead=0;while(lead<rms.length&&rms[lead]<loud-35)lead++;
+ const N=4096,bins=new Float64Array(N/2);let fr=0;for(let i=0;i+N<=n;i+=N*2){const re=new Float64Array(N),im=new Float64Array(N);for(let k=0;k<N;k++)re[k]=m[i+k]*(0.5-0.5*Math.cos(2*Math.PI*k/N));fft(re,im);for(let k=0;k<N/2;k++)bins[k]+=re[k]*re[k]+im[k]*im[k];fr++}
+ let tot=0;for(let k=1;k<N/2;k++)tot+=bins[k];let acc=0,roll=0;for(let k=1;k<N/2;k++){acc+=bins[k];if(acc>=tot*0.999){roll=k*sr/N;break}}
+ const band=(a,b)=>{let s=0;for(let k=Math.round(a*N/sr);k<Math.min(N/2,Math.round(b*N/sr));k++)s+=bins[k];return s};
+ return {dur:n/sr,lead:lead*0.05,loud:loud,dyn:loud-pc(0.05),roll:roll,hi:dB(band(8000,16000)/tot),hum:dB(band(40,70)/tot),clip:clip/n*1e4,corr:sLR/Math.sqrt(sLL*sRR+1e-12),peak:20*Math.log10(peak+1e-9)}}
+(async()=>{
+ let S={};const U=q.getAll("u");if(U.length){U.forEach((u,i)=>S[i+1]=[u])}else{const html=await (await fetch("index.html?"+Date.now())).text();S=JSON.parse(html.match(/const S=(\{.*?\}), HINT=/s)[1])}
+ const ac=new (window.OfflineAudioContext)(2,44100,44100);const rows=["Nr;Sek;StilleAnfang_s;Pegel_dB;Spitze_dB;Dynamik_dB;Hoehen99.9_Hz;Anteil8-16k_dB;Brumm_dB;Clip_pro10k;StereoKorr"];let err=[];
+ for(let n=FROM;n<=TO;n++){ if(!S[n])continue; document.getElementById("st").textContent="prüfe "+n+" …";
+  try{ let ab; try{const r=await fetch(S[n][0],{headers:{Range:"bytes=0-"+BYTES}});if(!r.ok)throw 0;ab=await r.arrayBuffer()}catch(e){const r=await fetch(S[n][0]);ab=(await r.arrayBuffer()).slice(0,BYTES)}
+   const b=await ac.decodeAudioData(ab),a=analyse(b);
+   rows.push([n,a.dur.toFixed(0),a.lead.toFixed(1),a.loud.toFixed(0),a.peak.toFixed(0),a.dyn.toFixed(0),a.roll.toFixed(0),a.hi.toFixed(0),a.hum.toFixed(0),a.clip.toFixed(1),a.corr.toFixed(2)].join(";"));
+  }catch(e){err.push(n);rows.push(n+";FEHLER "+(e&&e.message||e))}
+  document.getElementById("out").textContent=rows.join("\n");
+ }
+ document.getElementById("st").textContent="FERTIG · Fehler: "+(err.join(",")||"keine");
+})();
+</script>

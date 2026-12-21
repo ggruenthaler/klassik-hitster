@@ -77,7 +77,7 @@ body.home{justify-content:center;min-height:100vh;min-height:100svh;padding:2vh 
 .home input{font-size:clamp(56px,min(26vw,14vh),130px);width:min(72vw,330px);font-weight:700;border-bottom-width:5px;line-height:1;padding:0;-moz-appearance:textfield}
 .home input::-webkit-outer-spin-button,.home input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .home form button{font-size:clamp(28px,min(11vw,6vh),56px);font-weight:700;margin:0;padding:.4vh 56px .9vh;border-width:4px;border-radius:60px;background:#fffdf8cc}
-.home .foot{margin-top:4vh;font:14px system-ui}
+.home .foot{margin:4vh 0 0;font:14px system-ui}
 @media (orientation:landscape) and (max-height:540px){body.home{padding:1.5vh 24px}.home .sub{margin-bottom:3.5vh}}
 body.test{display:block;text-align:left}
 </style></head><body>
@@ -115,7 +115,7 @@ const $=id=>document.getElementById(id);
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
  pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
  wait:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>'};
-function ui(icon,msg,up){$("btn").innerHTML=ICON[icon];$("msg").textContent=msg;$("msg").className=up?"up":""}
+function ui(icon,msg,up){$("btn").innerHTML=ICON[icon];$("btn").setAttribute("aria-label",icon=="pause"?"Pause":icon=="wait"?"Lädt":"Abspielen");$("msg").textContent=msg;$("msg").className=up?"up":""}
 if(TEST){
  document.body.className="test";document.body.innerHTML='<h1>Test</h1><p id="sum" style="font:16px system-ui"></p><p id="bad" style="font:16px system-ui"></p>';
  const keys=Object.keys(S);let k=0,ok=0,alt=0;const bad=[];
@@ -138,8 +138,9 @@ if(TEST){
  $("nr").textContent="Karte "+n;$("art").innerHTML=art(n,wash);
  $("pblob").innerHTML=blob(n+3,wash);
  document.querySelector(".d1").innerHTML=blob(n+1,wash2);document.querySelector(".d2").innerHTML=blob(n+2,wash);
- const LIMIT=30,SKIP={15:8.4,20:4,21:4.1,27:3.9,31:3.9,71:1.7,73:2.1,98:1.9,103:1.7,107:2,113:5.5,115:1.6,119:1.9},T0=SKIP[n]||0;let free=false,cut=false;
+ const LIMIT=30,SKIP={15:8.4,20:4,21:4.1,27:3.9,31:3.9,71:1.7,73:2.1,98:1.9,103:1.7,107:2,113:5.5,115:1.6,119:1.9},T0=SKIP[n]||0;let free=false,cut=false,dead=false;
  const list=S[n];let i=0;const a=new Audio();a.preload="auto";a.src=list[0];
+ if("mediaSession" in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:"Karte "+n,artist:"Klassik Hitster"});
  const ring=$("ring"),arc=ring.querySelector(".arc"),RC=2*Math.PI*84,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;let raf=0;
  arc.style.strokeDasharray=RC;
  function draw(){const p=free?1:Math.min(1,Math.max(0,((a.currentTime||0)-T0)/LIMIT));arc.style.strokeDashoffset=RC*(1-p);ring.dataset.p=p.toFixed(3);ring.classList.toggle("off",free)}
@@ -151,14 +152,15 @@ if(TEST){
  a.onloadedmetadata=()=>{if(T0&&a.currentTime<T0)a.currentTime=T0;draw()};
  a.onseeked=draw;
  ui("play","Tippen zum Abspielen");
- a.onerror=()=>{i++;if(i<list.length){a.src=list[i];a.play().catch(()=>{})}else ui("wait","Dieses Stück lässt sich gerade nicht laden.")};
+ a.onerror=()=>{i++;if(i<list.length){a.src=list[i];a.play().catch(()=>{})}else{dead=true;ui("play","Lädt gerade nicht. Tippen für neuen Versuch.")}};
  a.onwaiting=()=>ui("wait","Einen Moment …");
- a.onplaying=()=>{ui("pause",free?"läuft weiter …":"läuft …");$("again").style.visibility="visible";go()};
+ a.onplaying=()=>{dead=false;ui("pause",free?"läuft weiter …":"läuft …");$("again").style.visibility="visible";go()};
  a.onpause=()=>{halt();if(!a.ended&&!cut)ui("play","Pause")};
  a.onended=()=>{halt();more(0);ui("play","Zu Ende – nochmal?")};
  a.ontimeupdate=()=>{if(!free&&!cut&&a.currentTime>=T0+LIMIT){cut=true;a.pause();ui("play",LIMIT+" Sekunden sind um!",1);more(1)}if(!raf)draw()};
- function restart(){cut=false;free=false;more(0);a.currentTime=T0;draw();ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}
- $("btn").onclick=()=>{if(cut||a.ended)return restart();if(a.paused){ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}else a.pause()};
+ function retry(){dead=false;i=0;a.src=list[0];ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}
+ function restart(){if(dead)return retry();cut=false;free=false;more(0);a.currentTime=T0;draw();ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}
+ $("btn").onclick=()=>{if(dead)return retry();if(cut||a.ended)return restart();if(a.paused){ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}else a.pause()};
  $("more").onclick=()=>{free=true;cut=false;more(0);draw();a.play().catch(()=>{})};
  $("again").onclick=restart;
  $("tip").textContent=new TextDecoder().decode(Uint8Array.from(atob(HINT[n]||""),c=>c.charCodeAt(0)));

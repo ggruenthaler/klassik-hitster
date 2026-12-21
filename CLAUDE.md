@@ -6,6 +6,8 @@ The owner writes German or English. Reply in the language of his latest message.
 
 ## What exists
 
+The git repo root is the GitHub Pages site. The sources live in the subfolder `klassik-hitster/`; all paths and commands below are relative to that subfolder. The repo root holds copies of `site/index.html`, `site/quellen.html`, `site/check.html`, `site/README.md`, plus `Klassik-Hitster.pdf` and this file. After a build, copy the changed `site/` files to the repo root and keep both copies of `CLAUDE.md` identical.
+
 | Path | What it is |
 |---|---|
 | `tracks.py` | Cards 1–48 as tuples (Komponist, Werk, Zusatz, Jahr, Epoche, Commons path), shuffled with a fixed seed |
@@ -25,7 +27,7 @@ The owner writes German or English. Reply in the language of his latest message.
 ## Commands
 
 ```bash
-pip install reportlab pillow playwright && playwright install chromium
+pip install reportlab pillow playwright && playwright install chromium   # reportlab needs Python 3.10+
 
 python3 build_site.py        # prints 120; writes site/index.html and site/quellen.html
 python3 deck3.py             # prints ok; writes Klassik-Hitster.pdf (23 pages)
@@ -38,7 +40,7 @@ Run all three after any change to the data or the template. `build_site.py` fail
 
 The live site is GitHub Pages: repo `ggruenthaler/klassik-hitster`, URL `https://ggruenthaler.github.io/klassik-hitster/`. The repo root holds the four files from `site/`: `index.html`, `quellen.html`, `check.html`, `README.md`. So far the owner has uploaded them by hand. Pages takes one to two minutes to update, and browsers cache; test with a throwaway query such as `?v=123`.
 
-The source files in this folder are not in that repo yet. Ask the owner before restructuring the repo or pushing. If the sources go in, note that the repo is public and the data files contain every answer (as `quellen.html` already does).
+Commit `4d25ef4` ("ai", pushed) put `CLAUDE.md`, the PDF and `klassik-hitster.zip` (a zip of the sources) into the public repo, so every answer is already public there (as in `quellen.html`). The zip has since been deleted locally and unpacked into the untracked `klassik-hitster/` subfolder; neither change is committed. Ask the owner before committing, restructuring the repo or pushing.
 
 ## Rules that must not be broken
 
@@ -78,17 +80,18 @@ The owner wants **no recording that sounds dull or tinny**. If he names a card, 
 ## Current state
 
 - 120 cards: Romantik 73, Klassik 25, Barock 16, Moderne 6. Chopin is on 21 cards, which the owner has been told about and has not objected to.
-- 26 cards were changed for sound quality on 21 Dec 2026 (see `OVERRIDE` and `REPLACE`). The deck is clearly harder than first planned; several very well-known pieces are gone.
+- 27 cards differ from the original lists: 9 got another recording (`OVERRIDE`), 18 got another piece (`REPLACE`), most of them for sound quality on 21 Dec 2026. The deck is clearly harder than first planned; several very well-known pieces are gone.
 - The PDF matches the current data. The owner was told to reprint card sheets (PDF pages 3–22) from the latest PDF.
-- The latest `site/index.html` (countdown ring, calmer "Hinweis", fixed clef, no-scroll layout, tab icon) passed the layout test with simulated playback. **It has not been verified on the live site or on a real phone yet.**
+- The latest `site/index.html` (countdown ring, calmer "Hinweis", fixed clef, no-scroll layout, tab icon) passes the layout test with simulated playback and the real Caveat font (`failing cases: 0`, 21 Dec 2026). **It has not been verified on a real phone yet, and the changes below are not pushed.**
+- Added locally on 21 Dec 2026, not yet pushed: the start page no longer scrolls on 568×320 landscape (it did with the real font); the lock screen / media notification is told "Karte n – Klassik Hitster" through `navigator.mediaSession`; after a load failure a tap on the play button retries; the play button's screen-reader label follows the state (Abspielen / Pause / Lädt).
 
 ## Open points
 
 - Verify the latest page live: ring during real playback, banner with the real Caveat font, iPhone Safari and Android Chrome, keyboard over the "Andere Karte" field.
-- Not yet checked: whether a phone's lock screen or media notification shows anything that gives away the piece.
-- Remaining UX notes the owner has seen but not asked for: grey text contrast (~3.5:1), the pale "17" placeholder on the start page, autofocus opening the keyboard, no message for card numbers above 120, no retry button on load failure, the play button's screen-reader label staying "Abspielen" while playing, a note about mirrored backs in the PDF.
-- In the rules, the 2 start tokens and the 5-token cap in the "Zeitstrahl-Modus" were written from memory of the original Hitster rules, not looked up.
-- `site/README.md` has not been updated for the latest UI changes.
+- The page now sets media-session metadata so the lock screen should show only the card number. Not checked on a real phone.
+- Remaining UX notes the owner has seen but not asked for: grey text contrast (~3.5:1), the pale "17" placeholder on the start page, autofocus opening the keyboard, no message for card numbers above 120, a note about mirrored backs in the PDF.
+- The "Zeitstrahl-Modus" token rules were compared with web sources on 21 Dec 2026: 2 start tokens, the 5-token cap, skip for 1, buy for 3 and 10 cards to win are all supported; the 1-token price for stealing was not confirmed either way.
+- The PDF could not be rebuilt on the owner's Mac with the system Python 3.9 (reportlab needs 3.10+). The data has not changed since the last PDF build.
 
 ## Working with the owner
 
