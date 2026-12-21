@@ -19,6 +19,9 @@ h1{font-size:32px;margin:0;font-weight:700}h1 a{color:inherit;text-decoration:no
 #btn{position:absolute;inset:24px;border-radius:50%;border:3px solid var(--ink);background:#fffdf8cc;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #btn svg{width:74px;height:74px}
 #msg{font-size:26px;min-height:34px;margin-top:12px;color:var(--soft)}
+#msg.up{display:inline-block;font-size:40px;font-weight:700;line-height:1.05;color:var(--ink);background:var(--wash,#EBD09A);border-radius:40px 28px 44px 30px/30px 44px 28px 40px;padding:8px 26px 12px;margin:16px 0 8px;transform:rotate(-2deg);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:rotate(-2deg) scale(.5);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#msg.up{animation:none}}
 #more{font:inherit;font-size:30px;font-weight:700;background:none;border:3px solid var(--ink);border-radius:30px;padding:2px 22px;margin-top:10px;color:var(--ink);cursor:pointer;display:none}
 #again{font:inherit;font-size:24px;background:none;border:0;border-bottom:2px solid var(--soft);color:var(--ink);margin-top:8px;cursor:pointer;visibility:hidden}
 details summary{cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}details summary::-webkit-details-marker{display:none}
@@ -74,7 +77,7 @@ const $=id=>document.getElementById(id);
 const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
  pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
  wait:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>'};
-function ui(icon,msg){$("btn").innerHTML=ICON[icon];$("msg").textContent=msg}
+function ui(icon,msg,up){$("btn").innerHTML=ICON[icon];$("msg").textContent=msg;$("msg").className=up?"up":""}
 if(TEST){
  document.body.className="test";document.body.innerHTML='<h1>Test</h1><p id="sum" style="font:16px system-ui"></p><p id="bad" style="font:16px system-ui"></p>';
  const keys=Object.keys(S);let k=0,ok=0,alt=0;const bad=[];
@@ -105,7 +108,7 @@ if(TEST){
  a.onplaying=()=>{ui("pause",free?"läuft weiter …":"läuft …");$("again").style.visibility="visible"};
  a.onpause=()=>{if(!a.ended&&!cut)ui("play","Pause")};
  a.onended=()=>{$("more").style.display="none";ui("play","Zu Ende – nochmal?")};
- a.ontimeupdate=()=>{if(!free&&!cut&&a.currentTime>=LIMIT){cut=true;a.pause();ui("play",LIMIT+" Sekunden sind um!");$("more").style.display="inline-block"}};
+ a.ontimeupdate=()=>{if(!free&&!cut&&a.currentTime>=LIMIT){cut=true;a.pause();ui("play",LIMIT+" Sekunden sind um!",1);$("more").style.display="inline-block"}};
  function restart(){cut=false;free=false;$("more").style.display="none";a.currentTime=0;ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}
  $("btn").onclick=()=>{if(cut||a.ended)return restart();if(a.paused){ui("wait","Einen Moment …");a.play().catch(()=>ui("play","Tippen zum Abspielen"))}else a.pause()};
  $("more").onclick=()=>{free=true;cut=false;$("more").style.display="none";a.play().catch(()=>{})};
