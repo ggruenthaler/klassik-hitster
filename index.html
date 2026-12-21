@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klassik Hitster</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2E2B33;--soft:#8A8490;--paper:#FDFBF6}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:Caveat,"Segoe Print",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden}
+h1{font-size:34px;margin:0 0 4px;font-weight:700}
+.nr{font-size:86px;font-weight:700;line-height:1;margin:6px 0 18px}
+.stage{position:relative;width:230px;height:230px}
+.blob{position:absolute;inset:0}
+#btn{position:absolute;inset:25px;border-radius:50%;border:3px solid var(--ink);background:#fffdf8cc;display:flex;align-items:center;justify-content:center;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#btn svg{width:84px;height:84px}
+#yt{position:absolute;inset:0;opacity:.01;z-index:5;overflow:hidden;border-radius:50%}
+#yt iframe{width:100%;height:100%;border:0}
+#yt.off{pointer-events:none;z-index:-1}
+#msg{font-size:26px;min-height:34px;margin-top:16px;color:var(--soft)}
+#again{font:inherit;font-size:24px;background:none;border:0;border-bottom:2px solid var(--soft);color:var(--ink);margin-top:10px;cursor:pointer;visibility:hidden}
+#fb{font-size:22px;margin-top:10px;display:none}#fb a{color:var(--ink)}
+form{margin-top:14px}input{font:inherit;font-size:34px;width:110px;text-align:center;border:0;border-bottom:3px solid var(--ink);background:none;color:var(--ink)}
+form button{font:inherit;font-size:28px;background:none;border:3px solid var(--ink);border-radius:30px;padding:2px 20px;margin-left:10px;color:var(--ink)}
+table{font:14px system-ui;border-collapse:collapse;text-align:left}td{padding:2px 8px;border-bottom:1px solid #ddd}body.test{display:block;overflow:auto}
+</style></head><body>
+<h1>Klassik Hitster</h1>
+<div id="card">
+  <div class="nr" id="nr"></div>
+  <div class="stage">
+    <svg class="blob" viewBox="0 0 230 230"><path id="blob" d="M115 8c40-6 78 14 96 50 14 30 12 70-8 98-22 32-58 62-98 62-42 0-80-30-92-70C2 110 14 62 46 34 66 16 90 12 115 8z" fill="#AFC8DE" opacity=".55"/></svg>
+    <button id="btn" aria-label="Abspielen"></button>
+    <div id="yt"><div id="player"></div></div>
+  </div>
+  <div id="msg">Lädt …</div>
+  <button id="again">↺ von vorn</button>
+  <div id="fb"></div>
+</div>
+<script>
+const V={"1":["ho9rZjlsyYY","erXG9vnN-GI","FXPZGHk0PLA"],"2":["E2j-frfK-yg","f04FxIf_PLs","CzpbhkGCiLI"],"3":["frxT2qB1POQ","gVah1cr3pU0","ToWj_4xvVZA"],"4":["Gv94m_S3QDo","taXra5Qrg4E","7hkw4rw3ong","55hk75OgWDg"],"5":["bQujhuIst5E","t2cIUu-sS7w","3LiztfE1X7E"],"6":["usfiAsWR4qU","LajyjD0nzF4","BBZ7AfZR9xs"],"7":["JvNQLJ1_HQ0","NlprozGcs80","9nX_ReyaetE"],"8":["Qb_jQBgzU-I","UhPBT0dA_oA","pXSrQOsGzpU"],"9":["A_THdzBnHy0","geER3iQDO5k","qsoBpBuhb5o","rDbYC_8xt4U"],"10":["YuBeBjqKSGQ","UImPf_Ir3_E","yPnH9hcikk4"],"11":["j-Cy4DqZelo","G-kJVmEWWV8","MafAZeag1_0"],"12":["lLjwkamp3lI","xJxGPXL1A4I","GaLspk5MuwQ"],"13":["2fcX2dWmR6g","zO_xjzHzHZ0","bP70gBZc564"],"14":["nT7_IZPHHb0","S4L9uS0XHeQ","5GOE3w2ZUrQ","8T3koImrcqo"],"15":["_qqeakWWbQk","BE8mJAdoFFE","Pr2BAdocc-o","n3EiRynr1Us"],"16":["q0EjVVjJraA","AUGU3Son8D8","uooe16ILaPo","a8aycKb_3TQ"],"17":["iWfIEWr5seg","95zJ_JwWtKg","I6Njg1LFxFk"],"18":["a2J9Yn2YjjE","lTbmRwP7YCY","sfQeLgFmNEI","zTxiaqvCThg"],"19":["9E6b3swbnWg","YGRO05WcNDk","p29JUpsOSTE"],"20":["3H0SRv8QNwk","OoX6ZTUd3Vo","ryPBx2MkdmU","hKILwVH_MdM"],"21":["Gus4dnQuiGk","Gy5UHK4EeM8","xWnR_IICEdA","LiYGMlCUMUE"],"22":["g1uLrHq9TDg","c3aJoi3j6ok","nWFjo4tSmMs","TgBz7LnvUaQ"],"23":["HVau-JRGirg","pVLOcy253KI","6OFHXmiZP38","tmXjrkdQatw"],"24":["3fhKaAX5dOc","xrITiqmGr8A","ZbfdNTBqnVM","FiU57ho4VqE"],"25":["P8Bsluvg44g","FZ651tNXp0Y","2ygOnjt0ECc","lhW_tRmpLFs"],"26":["Xh6_qHzCsvU","cAYT0arxe7M"],"27":["Nzo3atXtm54","hcul_KitEmI","2yd6WduQSd4","KXknOlfq7Xs"],"28":["z0wmzoHd6yo","reu4GvUjm5o","RlApvb1JLek","t-Krt_R2FBM"],"29":["9cNQFB0TDfY","WpX37bgIbH0","RIck7OCm6UU","1-Ta4I0-faY"],"30":["gFjveJ5sgeQ","cZ7tZFigmac","zV1qLYukTH8","q3RitUNfZN4"],"31":["kLp_Hh6DKWc","xrIYT-MrVaI","OqvHWUZZdP0","gWaxHBb2vK4"],"32":["J2aGv5utBD0","XRERjCQCm00","C9oYk1MtbF4","Ktqar__pKAo"],"33":["xyCYvoOEBbw","DbGVdKSKoEQ","pGdtkUiKaA8","2QPbi5DTJNw"],"34":["l6kqu2mk-Kw","JcDzRjMIDvo","0-vZIoAGpqU","W5jCAelYsR0"],"35":["_CTYymbbEL4","cKkDMiGUbUw","VSyJjycjr9I","RUW_xyigyTg"],"36":["K7BE7trV_oQ","px36njyCnVM","W8DGR50bQWo","OiHsWXRB5OA"],"37":["wKoa3BHHbB8","8VObJYF2Mnw","SrQV5x1sczs","JixosN-sQ_s"],"38":["3zMi2ncdrF4","3JeuQ-CA67w","xeRwBiu4wfQ","GfdSAz708bQ"],"39":["eo2y23NVOg8","dkRB_2Q9gwU","xPsOt6fLDFY","jWQv2wQ2W3k"],"40":["M_VCbnqbwwA","sS8ysaPKT7I","vW5ABAKWLiA","g-9ga-E_G_Q"],"41":["LlvUepMa31o","-Bxpm0EmOMU","4-6JVJ1oXRM","Yri2JNhyG4k"],"42":["NkSRL6PU1ZA","TL0xzp4zzBE","atejQh9cXWI","cic1RNHXa-k"],"43":["g8syRhvSZdk","dSHmGiROAqk"],"44":["4LLylhgR3uM","LwLABSm0yYc","7V9JeUfMBBI","3T92rCMQOMI"],"45":["cH2PH0auTUU","ynEOo28lsbc","yGLzpt2bf54","N2_yRwPPIEc"],"46":["7dSclrpaxEI","herzo-_TFx8","OlWnpqEuwDo"],"47":["GXFSK0ogeg4","uTQ2l4f8KEE","qATbf5-D8bU","nG-fya3vutQ"],"48":["FZe3mXlnfNc","O-Bsy-nJnXo","9lAgJcyt4yQ","81ZMz3I5CNU"]}, Q={"1":"QmFjaCBUb2NjYXRhIGFuZCBGdWd1ZSBpbiBEIG1pbm9yIEJXViA1NjU=","2":"QmFjaCBBaXIgb24gdGhlIEcgU3RyaW5nIE9yY2hlc3RyYWwgU3VpdGUgMw==","3":"QmFjaCBQcmVsdWRlIGluIEMgbWFqb3IgQldWIDg0Ng==","4":"QmFjaCBHb2xkYmVyZyBWYXJpYXRpb25zIEFyaWE=","5":"Vml2YWxkaSBGb3VyIFNlYXNvbnMgU3ByaW5nIEFsbGVncm8=","6":"SGFuZGVsIE1lc3NpYWggSGFsbGVsdWphaCBDaG9ydXM=","7":"UGFjaGVsYmVsIENhbm9uIGluIEQ=","8":"TW96YXJ0IEVpbmUga2xlaW5lIE5hY2h0bXVzaWsgQWxsZWdybw==","9":"TW96YXJ0IFJvbmRvIGFsbGEgVHVyY2E=","10":"TW96YXJ0IFF1ZWVuIG9mIHRoZSBOaWdodCBhcmlhIERlciBIw7ZsbGUgUmFjaGU=","11":"TW96YXJ0IFJlcXVpZW0gTGFjcmltb3Nh","12":"SGF5ZG4gU3ltcGhvbnkgOTQgU3VycHJpc2UgQW5kYW50ZQ==","13":"QmVldGhvdmVuIEbDvHIgRWxpc2U=","14":"QmVldGhvdmVuIE1vb25saWdodCBTb25hdGEgMXN0IG1vdmVtZW50","15":"QmVldGhvdmVuIFN5bXBob255IDUgZmlyc3QgbW92ZW1lbnQ=","16":"QmVldGhvdmVuIFN5bXBob255IDkgT2RlIHRvIEpveQ==","17":"U2NodWJlcnQgU3TDpG5kY2hlbiBTY2h3YW5lbmdlc2FuZw==","18":"U2NodWJlcnQgRXJsa8O2bmln","19":"Q2hvcGluIE5vY3R1cm5lIG9wIDkgbm8gMg==","20":"Q2hvcGluIE1pbnV0ZSBXYWx0eiBvcCA2NCBubyAx","21":"Q2hvcGluIEZhbnRhaXNpZSBJbXByb21wdHUgb3AgNjY=","22":"Q2hvcGluIFJldm9sdXRpb25hcnkgRXR1ZGUgb3AgMTAgbm8gMTI=","23":"Q2hvcGluIFJhaW5kcm9wIFByZWx1ZGUgb3AgMjggbm8gMTU=","24":"U2NodW1hbm4gVHLDpHVtZXJlaSBLaW5kZXJzemVuZW4=","25":"TGlzenQgTGllYmVzdHJhdW0gTm8gMw==","26":"TGlzenQgTGEgQ2FtcGFuZWxsYQ==","27":"QnJhaG1zIEh1bmdhcmlhbiBEYW5jZSBObyA1","28":"TWVuZGVsc3NvaG4gV2VkZGluZyBNYXJjaA==","29":"VGNoYWlrb3Zza3kgU3dhbiBMYWtlIFNjZW5l","30":"VGNoYWlrb3Zza3kgRGFuY2Ugb2YgdGhlIFN1Z2FyIFBsdW0gRmFpcnk=","31":"R3JpZWcgSW4gdGhlIEhhbGwgb2YgdGhlIE1vdW50YWluIEtpbmc=","32":"R3JpZWcgUGlhbm8gQ29uY2VydG8gaW4gQSBtaW5vcg==","33":"RHZvcmFrIFN5bXBob255IDkgTmV3IFdvcmxkIDR0aCBtb3ZlbWVudA==","34":"U21ldGFuYSBEaWUgTW9sZGF1IFZsdGF2YQ==","35":"U3RyYXVzcyBBbiBkZXIgc2Now7ZuZW4gYmxhdWVuIERvbmF1","36":"Qml6ZXQgQ2FybWVuIEhhYmFuZXJh","37":"VmVyZGkgTGEgZG9ubmEgw6ggbW9iaWxlIFJpZ29sZXR0bw==","38":"V2FnbmVyIFJpZGUgb2YgdGhlIFZhbGt5cmllcw==","39":"U2FpbnQtU2FlbnMgVGhlIFN3YW4gQ2Fybml2YWwgb2YgdGhlIEFuaW1hbHM=","40":"UmFjaG1hbmlub2ZmIFBpYW5vIENvbmNlcnRvIDIgZmlyc3QgbW92ZW1lbnQ=","41":"RGVidXNzeSBDbGFpciBkZSBsdW5l","42":"U2F0aWUgR3ltbm9wZWRpZSBObyAx","43":"U2NvdHQgSm9wbGluIFRoZSBFbnRlcnRhaW5lcg==","44":"UmF2ZWwgQm9sZXJv","45":"R2Vyc2h3aW4gUmhhcHNvZHkgaW4gQmx1ZQ==","46":"UHJva29maWV2IFBldGVyIGFuZCB0aGUgV29sZg==","47":"T3JmZiBDYXJtaW5hIEJ1cmFuYSBPIEZvcnR1bmE=","48":"QXJ2byBQw6RydCBTcGllZ2VsIGltIFNwaWVnZWw="};
+const WASH=["#EDB8A6","#AFC8DE","#CDBCE0","#B9D1B4","#EBD09A","#F2C6C9"];
+const P=new URLSearchParams(location.search), n=parseInt(P.get("n"),10), TEST=P.has("test");
+const $=id=>document.getElementById(id);
+const ICON={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>',
+ wait:'<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></svg>'};
+let player, idx=0, started=false, list=V[n]||[];
+function ui(icon,msg){$("btn").innerHTML=ICON[icon];$("msg").textContent=msg}
+function fallback(){ui("wait","Dieses Stück lässt sich hier leider nicht abspielen.");$("yt").classList.add("off");
+ $("fb").style.display="block";$("fb").innerHTML='Ersatz: <a href="https://music.youtube.com/search?q='+encodeURIComponent(new TextDecoder().decode(Uint8Array.from(atob(Q[n]),c=>c.charCodeAt(0))))+'">in YouTube Music suchen</a><br>(Achtung, dort steht der Titel!)'}
+function next(){idx++; if(idx>=list.length) return fallback(); ui("wait","Einen Moment …"); player.loadVideoById(list[idx]);}
+function onState(e){const s=e.data;
+ if(s===1){started=true;$("yt").classList.add("off");ui("pause","läuft …");$("again").style.visibility="visible"}
+ else if(s===2){ui("play","Pause")}
+ else if(s===0){ui("play","Zu Ende – nochmal?")}
+ else if(s===3&&!started){ui("wait","Einen Moment …")}
+ else if(s===5||s===-1){if(!started)ui("play","Tippen zum Abspielen")}}
+window.onYouTubeIframeAPIReady=function(){
+ if(TEST) return runTest();
+ if(!list.length) return;
+ player=new YT.Player("player",{width:"230",height:"230",videoId:list[0],host:"https://www.youtube-nocookie.com",
+  playerVars:{controls:0,playsinline:1,rel:0,fs:0,disablekb:1,iv_load_policy:3,modestbranding:1},
+  events:{onReady:()=>ui("play","Tippen zum Abspielen"),onStateChange:onState,onError:next}});
+};
+if(!TEST){
+ if(!list.length){$("card").innerHTML='<p style="font-size:30px;margin:10px 0">Scanne eine Karte<br>oder gib die Nummer ein:</p><form><input name="n" type="number" min="1" max="48" inputmode="numeric" autofocus><button>los</button></form>';}
+ else{$("nr").textContent="Karte "+n;$("blob").setAttribute("fill",WASH[n%WASH.length]);ui("wait","Lädt …");
+  $("btn").onclick=()=>{if(!player||!player.getPlayerState)return;const s=player.getPlayerState();if(s===1)player.pauseVideo();else player.playVideo()};
+  $("again").onclick=()=>{player.seekTo(0,true);player.playVideo()};}
+}
+function runTest(){document.body.className="test";document.body.innerHTML='<h1>Test</h1><p id="sum" style="font:16px system-ui"></p><table id="t"></table><div id="player"></div>';
+ const jobs=[];for(const k in V)V[k].forEach((id,i)=>jobs.push([k,i,id]));let j=0,ok=0,bad=0,timer,p;
+ const from=parseInt(P.get("from")||"1",10),to=parseInt(P.get("to")||"48",10);
+ const J=jobs.filter(x=>x[0]>=from&&x[0]<=to);
+ function log(r){const [k,i,id]=J[j];document.getElementById("t").insertAdjacentHTML("beforeend","<tr><td>"+k+"."+(i+1)+"</td><td>"+id+"</td><td>"+r+"</td></tr>");
+  r==="OK"?ok++:bad++;document.getElementById("sum").textContent="geprüft "+(j+1)+"/"+J.length+" · OK "+ok+" · Fehler "+bad+(j+1===J.length?" · FERTIG":"");}
+ function step(r){clearTimeout(timer);log(r);j++;if(j<J.length)go()}
+ function go(){p.loadVideoById(J[j][2]);timer=setTimeout(()=>step("TIMEOUT state "+p.getPlayerState()),9000)}
+ p=new YT.Player("player",{width:"200",height:"200",host:"https://www.youtube-nocookie.com",playerVars:{mute:1,playsinline:1},
+  events:{onReady:()=>{p.mute();go()},onStateChange:e=>{if(e.data===1)step("OK")},onError:e=>step("ERR "+e.data)}});}
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body></html>
