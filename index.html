@@ -8,7 +8,7 @@
 :root{--ink:#2E2B33;--soft:#8A8490;--paper:#FDFBF6}
 *{box-sizing:border-box}html,body{min-height:100%;margin:0}
 body{background:var(--paper);color:var(--ink);font-family:Caveat,"Segoe Print",cursive;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 24px 40px;position:relative;overflow-x:hidden}
-.deco{position:absolute;width:260px;height:260px;z-index:-1;overflow:visible;pointer-events:none}
+.deco{position:fixed;width:260px;height:260px;z-index:-1;overflow:visible;pointer-events:none}
 .d1{top:-90px;left:-110px}.d2{bottom:-100px;right:-120px}
 h1{font-size:32px;margin:0;font-weight:700}h1 a{color:inherit;text-decoration:none}
 #art{width:128px;height:128px;overflow:visible;display:block;margin:2px auto -6px}
@@ -37,16 +37,16 @@ form button{font:inherit;font-size:28px;background:none;border:3px solid var(--i
 .pair path.l{fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .foot{margin-top:40px;font:13px system-ui}.foot a{color:var(--soft)}
 
-body.home{justify-content:center;min-height:100vh;padding:24px}
+body.home{justify-content:center;min-height:100vh;min-height:100svh;padding:2vh 24px}
 .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.sky svg{position:absolute;overflow:visible}
-.home h1{font-size:clamp(58px,17vw,96px);line-height:.95;margin-bottom:6px}
-.home .sub{font-size:clamp(24px,6.5vw,34px);color:var(--soft);margin:0 0 9vh}
-.home .start{font-size:clamp(34px,9.5vw,50px);line-height:1.05;margin:0 0 3vh}
-.home form{margin:0;display:flex;flex-direction:column;align-items:center;gap:3.5vh}
-.home input{font-size:clamp(84px,26vw,130px);width:min(72vw,330px);font-weight:700;border-bottom-width:5px;line-height:1;padding:0;-moz-appearance:textfield}
+.home h1{font-size:clamp(40px,min(17vw,10vh),96px);line-height:.95;margin-bottom:.5vh}
+.home .sub{font-size:clamp(20px,min(6.5vw,3.6vh),34px);color:var(--soft);margin:0 0 5vh}
+.home .start{font-size:clamp(26px,min(9.5vw,5vh),50px);line-height:1.05;margin:0 0 2.5vh}
+.home form{margin:0;display:flex;flex-direction:column;align-items:center;gap:3vh}
+.home input{font-size:clamp(56px,min(26vw,14vh),130px);width:min(72vw,330px);font-weight:700;border-bottom-width:5px;line-height:1;padding:0;-moz-appearance:textfield}
 .home input::-webkit-outer-spin-button,.home input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.home form button{font-size:clamp(40px,11vw,56px);font-weight:700;margin:0;padding:4px 56px 8px;border-width:4px;border-radius:60px;background:#fffdf8cc}
-.home .foot{margin-top:8vh;font:14px system-ui}
+.home form button{font-size:clamp(28px,min(11vw,6vh),56px);font-weight:700;margin:0;padding:.4vh 56px .9vh;border-width:4px;border-radius:60px;background:#fffdf8cc}
+.home .foot{margin-top:4vh;font:14px system-ui}
 body.test{display:block;text-align:left}
 </style></head><body>
 <svg class="deco d1" viewBox="0 0 100 100"></svg><svg class="deco d2" viewBox="0 0 100 100"></svg>
