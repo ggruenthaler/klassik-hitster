@@ -10,7 +10,7 @@ Diese Seite ist der Abspieler dazu. Wer eine Karte scannt, sieht nur die Kartenn
 
 1. Karten mischen und als Stapel mit der QR-Seite nach oben hinlegen.
 2. Wer an der Reihe ist, scannt die oberste Karte mit der Handykamera und tippt auf Play. Nach 30 Sekunden stoppt die Musik. Sind alle einverstanden, läuft sie mit „Weiterhören“ ohne Limit weiter.
-3. Komponist, Werk oder beides raten. Wer nicht weiterkommt, kann sich mit „Tipp“ einen kleinen Hinweis anzeigen lassen.
+3. Komponist, Werk oder beides raten. Wer nicht weiterkommt, klappt unter dem Stück den „Hinweis“ auf. Über „Andere Karte“ lässt sich direkt die nächste Kartennummer eingeben.
 4. Karte umdrehen, Antwort prüfen, Punkte notieren.
 
 | Antwort | Punkte |
@@ -20,6 +20,10 @@ Diese Seite ist der Abspieler dazu. Wer eine Karte scannt, sieht nur die Kartenn
 | Beides richtig | 3 |
 
 Wer zuerst 15 Punkte hat, gewinnt. Sinngemäß richtig reicht, Opus-Nummern muss niemand kennen.
+
+### Zeitstrahl-Modus
+
+Die zweite Spielart folgt den Regeln des Original-Hitster: Statt Punkte zu sammeln, legt man jede Karte nach ihrem Entstehungsjahr an die richtige Stelle des eigenen Zeitstrahls. Wer Komponist und Werk nennt, verdient Token. Mit Token kann man Karten überspringen, fremde Karten klauen oder eine Karte kaufen. Wer zuerst 10 Karten richtig liegen hat, gewinnt. Die genauen Regeln stehen auf der zweiten Anleitungsseite im PDF.
 
 Ohne Karte geht es auch: Auf der Startseite lässt sich eine Kartennummer von 1 bis 120 eintippen.
 
